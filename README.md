@@ -26,36 +26,36 @@ EDGEWISE uses a coordinator-and-client architecture. A central coordinator distr
 
 ```mermaid
 flowchart TD
-    subgraph Setup["1. Experiment setup"]
-        A[Dataset] --> B[Client data partitioner]
-        B --> C1[Client 1 local dataset]
-        B --> C2[Client 2 local dataset]
-        B --> C3[Client N local dataset]
+    subgraph Setup["CLIENT SETUP"]
+        A[Dataset] --> B[Split data]
+        B --> C1[Client 1]
+        B --> C2[Client 2]
+        B --> C3[Client N]
     end
-    subgraph Coordination["2. Federated coordination"]
-        D[Coordinator] --> E[Initial global model]
+    subgraph Federated["FEDERATED TRAINING"]
+        D[Coordinator] --> E[Global model]
         E --> C1
         E --> C2
         E --> C3
         C1 --> F1[Local training]
         C2 --> F2[Local training]
         C3 --> F3[Local training]
-        F1 --> G[Model update collection]
+        F1 --> G[Collect updates]
         F2 --> G
         F3 --> G
-        G --> H[Aggregation: FedAvg]
-        H --> I[Updated global model]
+        G --> H[FedAvg]
+        H --> I[New global model]
         I --> D
     end
-    subgraph Evaluation["3. Evaluation and reporting"]
-        I --> J[Global model evaluation]
-        C1 --> K[Client participation metrics]
+    subgraph Results["EVALUATION"]
+        I --> J[Evaluate model]
+        C1 --> K[Client metrics]
         C2 --> K
         C3 --> K
-        J --> L[Experiment comparison]
+        J --> L[Compare results]
         K --> L
-        M[Centralised baseline] --> L
-        L --> N[Performance and convergence report]
+        M[Central baseline] --> L
+        L --> N[Performance report]
     end
 ```
 
