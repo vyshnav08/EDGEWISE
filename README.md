@@ -22,20 +22,53 @@ EDGEWISE will study these trade-offs in a controlled simulation.
 
 ## 3. System architecture
 
+EDGEWISE uses a coordinator-and-client architecture. A central coordinator distributes the current global model, logical clients train locally on their own data partitions, and model updates are aggregated to produce the next global model.
+
 ```mermaid
 flowchart TD
-    A[Coordinator] --> B[Initial global model]
-    B --> C1[Client 1 local training]
-    B --> C2[Client 2 local training]
-    B --> C3[Client N local training]
-    C1 --> D[Model updates]
-    C2 --> D
-    C3 --> D
-    D --> E[Aggregation]
-    E --> F[Updated global model]
-    F --> B
-    F --> G[Evaluation]
+    subgraph Setup["1. Experiment setup"]
+        A[Dataset] --> B[Client data partitioner]
+        B --> C1[Client 1 local dataset]
+        B --> C2[Client 2 local dataset]
+        B --> C3[Client N local dataset]
+    end
+    subgraph Coordination["2. Federated coordination"]
+        D[Coordinator] --> E[Initial global model]
+        E --> C1
+        E --> C2
+        E --> C3
+        C1 --> F1[Local training]
+        C2 --> F2[Local training]
+        C3 --> F3[Local training]
+        F1 --> G[Model update collection]
+        F2 --> G
+        F3 --> G
+        G --> H[Aggregation: FedAvg]
+        H --> I[Updated global model]
+        I --> D
+    end
+    subgraph Evaluation["3. Evaluation and reporting"]
+        I --> J[Global model evaluation]
+        C1 --> K[Client participation metrics]
+        C2 --> K
+        C3 --> K
+        J --> L[Experiment comparison]
+        K --> L
+        M[Centralised baseline] --> L
+        L --> N[Performance and convergence report]
+    end
 ```
+
+**Architectural layers**
+
+1. **Experiment setup:** Selects a dataset and partitions it into logical client datasets, including balanced or non-IID distributions.
+2. **Coordinator:** Maintains the global model, manages training rounds, and distributes model parameters to participating clients.
+3. **Client layer:** Performs local training using each client's private partition and returns model updates rather than raw training records.
+4. **Aggregation layer:** Combines client updates using a documented aggregation strategy such as Federated Averaging.
+5. **Evaluation layer:** Measures global model performance, convergence, client participation, and differences across data distributions.
+6. **Reporting layer:** Compares federated results with a centralised baseline and records experiment settings.
+
+**Training flow:** Each round begins with the coordinator distributing the global model. Clients train locally and return updates, which are aggregated into a new global model. The cycle repeats for the configured number of rounds before evaluation.
 
 ## 4. Core components
 
