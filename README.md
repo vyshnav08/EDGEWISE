@@ -1,9 +1,8 @@
 # EDGEWISE
 ### Privacy-Preserving Federated Edge Intelligence
 
-> A proof-of-concept simulation exploring how multiple edge clients can collaboratively train a model while keeping their raw training data local.
+> A federated edge-intelligence system examining collaborative model training across distributed clients while keeping raw training data local.
 
-**Status:** In design · Proof of concept planned
 
 ## 1. Problem
 
@@ -21,7 +20,7 @@ EDGEWISE will study these trade-offs in a controlled simulation.
 - Study the effect of non-identically distributed client data.
 - Track client participation and contribution in a transparent way.
 
-## 3. Proposed architecture
+## 3. System architecture
 
 ```mermaid
 flowchart TD
@@ -38,7 +37,7 @@ flowchart TD
     F --> G[Evaluation]
 ```
 
-## 4. Planned proof-of-concept features
+## 4. Core components
 
 | Component | Responsibility |
 |---|---|
@@ -49,13 +48,13 @@ flowchart TD
 | Experiment runner | Compare rounds, participation, and convergence |
 | Evaluation | Compare global performance across data-partition scenarios |
 
-## 5. Evaluation plan
+## 5. Evaluation methodology
 
 Experiments will compare centralised training with federated simulation under controlled data partitions. Planned measurements include model performance, communication-round count, client participation, and variation across clients. Any privacy claims will be carefully bounded: keeping raw data local does not by itself prove that model updates cannot leak information.
 
 No experimental results are claimed yet.
 
-## 6. Proposed technology
+## 6. Technology stack
 
 - Python
 - NumPy and pandas
@@ -78,9 +77,6 @@ No experimental results are claimed yet.
 
 EDGEWISE begins as a simulation, not a deployment on physical IoT devices. It will not claim formal privacy guarantees unless a specific mechanism is implemented and evaluated. Real-world networking, device failures, and secure aggregation are possible future extensions.
 
-## 9. Current state
-
-This repository currently contains the project concept and planned methodology. Code and experimental evidence are pending.
 
 ---
 *An exploration of distributed learning for resource-constrained and privacy-sensitive environments.*
