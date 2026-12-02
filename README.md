@@ -73,10 +73,11 @@ No experimental results are claimed yet.
 - [ ] Analyse client participation and limitations
 - [ ] Document reproducible experiments
 
-## 8. Scope and limitations
+## 8. Scope and design boundaries
 
-EDGEWISE begins as a simulation, not a deployment on physical IoT devices. It will not claim formal privacy guarantees unless a specific mechanism is implemented and evaluated. Real-world networking, device failures, and secure aggregation are possible future extensions.
+EDGEWISE studies federated learning through a controlled software simulation of multiple clients. The main scope is local model training, exchange of model updates, aggregation using a baseline such as Federated Averaging (FedAvg), and comparison across centralised, balanced-client, and non-IID data settings.
 
+The simulation does not represent every constraint of physical edge devices or real communication networks. Keeping raw data local is not, by itself, a formal privacy guarantee: model updates may still reveal information. Differential privacy, secure aggregation, device heterogeneity, unreliable connectivity, and real hardware deployment are outside the baseline scope unless separately implemented and evaluated.
 
 ---
 *An exploration of distributed learning for resource-constrained and privacy-sensitive environments.*
